@@ -141,6 +141,15 @@ PHASE 5 — MINE MY LIKED POSTS (KNOWLEDGE-ONLY)
   than saves — expect more low-confidence classifications; record the
   runner-up topic for each and report the low-confidence count and top
   topic pairs.
+- Cross-reference borderline likes: when a mined like is low-confidence
+  with a recorded runner-up topic, add a short one-line pointer in the
+  runner-up topic's file to the post's primary entry, so it is findable
+  from both plausible topics. Knowledge-only and reversible — nothing is
+  saved, unsaved, or unliked. Skip the pointer when the runner-up equals
+  the primary topic once actual file placement is checked, when the
+  runner-up never became a topic file, or when no runner-up was recorded —
+  never invent a cross-reference target. Verify every pointer resolves to
+  a real primary entry (0 invented) and report the cross-reference count.
 - If a liked post fits no existing topic, create a new topic file (no
   Instagram collection for liked-only topics).
 
@@ -163,7 +172,8 @@ Create a daily job at [NIGHTLY_TIME] that, every run:
    or a blocker stopped the work. The report includes: saves filed per
    collection, likes mined (new vs catch-up, frontier reached, cumulative,
    estimated remaining), deep-extraction coverage, the most useful new
-   patterns found, new collections/topics, low-confidence groups, and
+   patterns found, new collections/topics, low-confidence groups,
+   cross-references added (count and files touched), and
    current totals (filed / retrievable / counted-but-unretrievable).
 8. Never unsaves, unlikes, renames, or removes anything; never changes
    batch sizes or stops the catch-up without my say-so.
@@ -209,7 +219,11 @@ visible, thin posts marked honestly. Verify every permalink is present
 before calling a file done. Pilot one topic first, show me, then offer
 scope choices with real counts. Mine likes knowledge-only (marked
 "(liked)", deduped against saves) with nightly catch-up batches of
-[LIKED_BATCH]. Finally, set a daily [NIGHTLY_TIME] job that files new
+[LIKED_BATCH]. Record the runner-up topic for each low-confidence like
+and add a one-line pointer in the runner-up topic's file to its primary
+entry (knowledge-only; skip when runner-up = primary, has no file, or
+was not recorded; verify every pointer resolves; report the
+cross-reference count). Finally, set a daily [NIGHTLY_TIME] job that files new
 saves, mines new likes plus one catch-up batch, deep-extracts everything
 it touches at the same standard (no shallow fallback — queue unfinished
 work), verifies, and reports only when something changed. My context:

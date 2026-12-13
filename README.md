@@ -32,7 +32,7 @@ The full copy-paste prompt — master version and short version — lives in **[
 - **Counted ≠ retrievable.** Instagram's saved count includes posts that no longer load. Chasing the counted total wastes runs; report both numbers and file everything retrievable.
 - **Collaborative collections reject API adds.** Detect the rejection, reroute once, and name the substitution — don't retry in a loop.
 - **You can't unsave/unlike your way to a small job.** The API doesn't support it. Incremental processed-ID tracking is the mechanism that keeps nightly work bounded.
-- **Likes are noisier than saves.** Expect roughly half of mined likes to be low-confidence; recording runner-up topics keeps that honest and makes later cross-referencing possible.
+- **Likes are noisier than saves.** Expect roughly half of mined likes to be low-confidence; recording runner-up topics keeps that honest — and a one-line pointer in the runner-up topic's file makes each borderline post findable from both plausible topics (in the reference run, ~half of mined likes were borderline; the backfill added 609 verified pointers across 40 files, and the nightly job now adds them as it goes).
 - **Verify mechanically.** "Every permalink present, 0 invented" is a check a script can run. Coverage counts (transcripts / on-screen / semantic / thin) are the honest depth metric.
 - **Pilot before scaling.** One topic at full depth proves the extraction quality while changing course is still cheap; then scope with real counts.
 - **Claims discipline.** Star counts, token savings, earnings, health protocols, leaks — your saves are full of numbers that don't survive checking. Flagging them as creator claims (and measuring where possible) is what makes the files trustworthy.
