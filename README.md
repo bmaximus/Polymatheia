@@ -17,6 +17,7 @@ A copy-paste prompt pack for an AI agent (Muse or similar) that can access your 
 - `[BATCH_SIZE]` — saves per sorting batch (e.g. 200)
 - `[NIGHTLY_TIME]` — when the daily job runs (e.g. 03:00, your timezone)
 - `[LIKED_BATCH]` — older likes mined per night during catch-up (e.g. 500)
+- `[FILE_BUDGET_KB]` — size at which a topic file is split by subtheme (e.g. 60)
 - `[YOUR_CONTEXT]` — who you are and what you'll use the knowledge for (this steers depth and the playbook; e.g. "senior software engineer building an AI agent harness")
 - `[PRIORITY_TOPICS]` — topics that matter most to you (e.g. AI, design, 3D printing)
 
@@ -35,6 +36,8 @@ The full copy-paste prompt — master version and short version — lives in **[
 - **Likes are noisier than saves.** Expect roughly half of mined likes to be low-confidence; recording runner-up topics keeps that honest — and a one-line pointer in the runner-up topic's file makes each borderline post findable from both plausible topics (in the reference run, ~half of mined likes were borderline; the backfill added 609 verified pointers across 40 files, and the nightly job now adds them as it goes).
 - **Verify mechanically.** "Every permalink present, 0 invented" is a check a script can run. Coverage counts (transcripts / on-screen / semantic / thin) are the honest depth metric.
 - **Pilot before scaling.** One topic at full depth proves the extraction quality while changing course is still cheap; then scope with real counts.
+- **Never-clear needs an archive.** Append-only topic files outgrow usability fast: in the reference run the three largest reached ~430–525 KB (about 9 MB across ~50 files) within days of catch-up mining. Keep a frozen archive copy, split by subtheme under a short hub (Phase 6b), and verify the split mechanically (0 permalinks and 0 non-empty lines lost).
+- **Make every run revertible.** Small commits, a verification line in each message, and stop-and-revert on a failed check beat debugging a corrupted file after the fact.
 - **Claims discipline.** Star counts, token savings, earnings, health protocols, leaks — your saves are full of numbers that don't survive checking. Flagging them as creator claims (and measuring where possible) is what makes the files trustworthy.
 
 ## Calibration: what one real run produced

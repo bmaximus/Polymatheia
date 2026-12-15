@@ -177,6 +177,30 @@ Create a daily job at [NIGHTLY_TIME] that, every run:
    current totals (filed / retrievable / counted-but-unretrievable).
 8. Never unsaves, unlikes, renames, or removes anything; never changes
    batch sizes or stops the catch-up without my say-so.
+9. Keeps files readable (see Phase 6b): once a topic file passes
+   [FILE_BUDGET_KB] (e.g. 60), splits it by subtheme before adding more.
+10. Is reversible: each run is small commits whose messages carry the
+   verification line. If verification fails (missing permalinks, invented
+   links, a file that shrank unexpectedly), stop, revert that run's commits,
+   report what failed, and resume from the last good state next run.
+   Never force-push.
+
+PHASE 6b — ARCHIVE AND SPLIT (keeps "never clear" and "stay readable" both true)
+Knowledge is never deleted, but a file that only grows stops being usable:
+in the reference run three topic files reached ~430–525 KB within days of
+catch-up mining, too large for an agent to read in one pass. So:
+- Keep a frozen, append-only `archive/<topic>.md` copy as the source of truth.
+- Split an oversized topic into `<topic>/NN-<subtheme>.md`, one file per
+  existing section, text moved verbatim. Keep `<topic>.md` as a short hub:
+  intro/synthesis, a linked index of the section files with sizes, and the
+  playbook / ranked use cases / "worth revisiting" list.
+- Verify the split mechanically: the set of permalinks and every non-empty
+  line in the archive copy must be found in hub + section files (0 lost).
+- From then on the nightly job appends new entries to the matching section
+  file and updates the hub's synthesis, instead of growing one file.
+- Weekly, consolidate: when several entries are variants of one idea,
+  keep one canonical entry with a variants list; the raw entries stay in
+  the archive.
 
 PHASE 7 — DISTILL A PLAYBOOK (if I'm building something from this)
 After the work topics are deep, synthesize one cross-topic playbook aimed
@@ -226,7 +250,11 @@ was not recorded; verify every pointer resolves; report the
 cross-reference count). Finally, set a daily [NIGHTLY_TIME] job that files new
 saves, mines new likes plus one catch-up batch, deep-extracts everything
 it touches at the same standard (no shallow fallback — queue unfinished
-work), verifies, and reports only when something changed. My context:
-[YOUR_CONTEXT]. Priority topics: [PRIORITY_TOPICS].
+work), verifies, and reports only when something changed. Keep files
+readable: freeze an append-only archive copy, split any topic file over
+[FILE_BUDGET_KB] into per-subtheme files under a short hub, verify the
+split loses nothing, and make every run revertible (small commits,
+verification line, stop and revert on a failed check, never force-push).
+My context: [YOUR_CONTEXT]. Priority topics: [PRIORITY_TOPICS].
 ```
 
